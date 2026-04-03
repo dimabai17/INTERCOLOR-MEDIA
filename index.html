@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерколор Медиа — Лендинг + реклама + заявки</title>
+  <meta name="description" content="ООО «Интерколор Медиа» — лендинги, рекламные креативы и лидогенерация для малого бизнеса по всей России." />
+  <style>
+    :root {
+      --bg: #0c0a10;
+      --bg-soft: #15111b;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.1);
+      --text: #f7f3ee;
+      --muted: #d6c8c0;
+      --accent: #ff8a3d;
+      --accent-2: #8d4dff;
+      --accent-3: #ffb36b;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 18px 45px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --radius-sm: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,138,61,0.22), transparent 34%),
+        radial-gradient(circle at top right, rgba(141,77,255,0.18), transparent 26%),
+        linear-gradient(145deg, #0a090d 0%, #140f18 45%, #0d0a12 100%);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin: 0 0 32px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      color: #f8d7be;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(10, 8, 14, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 22px rgba(141,77,255,0.35);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 0.96rem;
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .nav a:hover {
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(255,138,61,0.24);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .nav-cta:hover,
+    .btn:hover,
+    .btn-secondary:hover,
+    .card:hover,
+    .package:hover,
+    .menu-card:hover,
+    .story-card:hover,
+    .faq-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .nav-cta:hover,
+    .btn:hover {
+      box-shadow: 0 18px 34px rgba(141,77,255,0.3);
+    }
+
+    .hero {
+      padding: 84px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      margin: 0 0 18px;
+      max-width: 720px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffb36b 0%, #ff8a3d 35%, #b788ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 640px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(255,138,61,0.18);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: #fff;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.25);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.22);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-item {
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f7dbc4;
+      font-size: 0.95rem;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -15%;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255,138,61,0.45), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-graphic {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      background:
+        linear-gradient(140deg, rgba(255,138,61,0.2), rgba(141,77,255,0.15)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%23ff8a3d"/><stop offset="1" stop-color="%238d4dff"/></linearGradient></defs><rect width="800" height="800" fill="%230f0d14"/><circle cx="180" cy="180" r="90" fill="url(%23g)" opacity="0.8"/><rect x="120" y="340" rx="26" ry="26" width="560" height="240" fill="%23181421" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="160" y="390" rx="14" ry="14" width="260" height="24" fill="url(%23g)" opacity="0.9"/><rect x="160" y="438" rx="10" ry="10" width="420" height="16" fill="%23ffffff" opacity="0.2"/><rect x="160" y="472" rx="10" ry="10" width="360" height="16" fill="%23ffffff" opacity="0.14"/><rect x="160" y="520" rx="18" ry="18" width="180" height="40" fill="url(%23g)"/></svg>') center/cover no-repeat;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .floating-badge {
+      position: absolute;
+      right: -12px;
+      bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(15,13,20,0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.28);
+      max-width: 230px;
+    }
+
+    .floating-badge strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .floating-badge span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-3,
+    .grid-2,
+    .packages,
+    .faq-grid,
+    .contact-grid,
+    .about-grid,
+    .menu-grid,
+    .story-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-3,
+    .menu-grid,
+    .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2,
+    .packages,
+    .faq-grid,
+    .contact-grid,
+    .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card,
+    .package,
+    .faq-item,
+    .contact-card,
+    .story-card,
+    .menu-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .card,
+    .faq-item,
+    .contact-card,
+    .story-card,
+    .menu-card { padding: 24px; }
+
+    .card:hover,
+    .package:hover,
+    .faq-item:hover,
+    .contact-card:hover,
+    .story-card:hover,
+    .menu-card:hover {
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 24px 45px rgba(0,0,0,0.28);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(255,138,61,0.22), rgba(141,77,255,0.28));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .card h3,
+    .package h3,
+    .story-card h3,
+    .menu-card h3,
+    .contact-card h3,
+    .faq-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p,
+    .package p,
+    .story-card p,
+    .menu-card p,
+    .contact-card p,
+    .faq-item p,
+    .about-copy p,
+    .list,
+    .list li {
+      color: var(--muted);
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-visual {
+      min-height: 460px;
+      border-radius: 28px;
+      background:
+        linear-gradient(150deg, rgba(255,138,61,0.18), rgba(141,77,255,0.18)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%23ff8a3d"/><stop offset="1" stop-color="%238d4dff"/></linearGradient></defs><rect width="900" height="700" fill="%23100e15"/><rect x="90" y="100" width="720" height="500" rx="34" fill="%23171420" stroke="%23ffffff" stroke-opacity="0.12"/><circle cx="210" cy="200" r="72" fill="url(%23g)" opacity="0.85"/><rect x="320" y="160" width="360" height="28" rx="14" fill="%23ffffff" opacity="0.16"/><rect x="320" y="214" width="300" height="18" rx="9" fill="%23ffffff" opacity="0.1"/><rect x="150" y="340" width="600" height="180" rx="24" fill="url(%23g)" opacity="0.2"/><rect x="180" y="380" width="240" height="24" rx="12" fill="%23ffffff" opacity="0.18"/><rect x="180" y="428" width="430" height="16" rx="8" fill="%23ffffff" opacity="0.12"/></svg>') center/cover no-repeat;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+    }
+
+    .story-card .story-number,
+    .menu-card .menu-tag {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem;
+      color: #f7dbc4;
+      margin-bottom: 14px;
+    }
+
+    .menu-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .menu-media {
+      height: 220px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu-media--landing {
+      background-image:
+        linear-gradient(140deg, rgba(255,138,61,0.2), rgba(141,77,255,0.16)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%23ff8a3d"/><stop offset="1" stop-color="%238d4dff"/></linearGradient></defs><rect width="800" height="520" fill="%23100e15"/><rect x="70" y="70" width="660" height="380" rx="30" fill="%23191522" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="120" y="130" width="250" height="28" rx="14" fill="url(%23g)"/><rect x="120" y="188" width="430" height="18" rx="9" fill="%23ffffff" opacity="0.18"/><rect x="120" y="224" width="370" height="18" rx="9" fill="%23ffffff" opacity="0.12"/><rect x="120" y="286" width="180" height="46" rx="23" fill="url(%23g)"/><rect x="470" y="144" width="180" height="180" rx="26" fill="url(%23g)" opacity="0.28"/></svg>');
+    }
+
+    .menu-media--ads {
+      background-image:
+        linear-gradient(140deg, rgba(255,138,61,0.2), rgba(141,77,255,0.16)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%23ff8a3d"/><stop offset="1" stop-color="%238d4dff"/></linearGradient></defs><rect width="800" height="520" fill="%23100e15"/><circle cx="180" cy="160" r="90" fill="url(%23g)" opacity="0.85"/><rect x="290" y="110" width="360" height="32" rx="16" fill="%23ffffff" opacity="0.18"/><rect x="290" y="168" width="250" height="18" rx="9" fill="%23ffffff" opacity="0.12"/><rect x="140" y="290" width="520" height="120" rx="26" fill="%23191522" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="180" y="328" width="160" height="42" rx="21" fill="url(%23g)"/></svg>');
+    }
+
+    .menu-media--creative {
+      background-image:
+        linear-gradient(140deg, rgba(255,138,61,0.2), rgba(141,77,255,0.16)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%23ff8a3d"/><stop offset="1" stop-color="%238d4dff"/></linearGradient></defs><rect width="800" height="520" fill="%23100e15"/><rect x="110" y="90" width="250" height="340" rx="30" fill="url(%23g)" opacity="0.28"/><rect x="400" y="120" width="290" height="60" rx="18" fill="%23191522" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="430" y="142" width="180" height="16" rx="8" fill="%23ffffff" opacity="0.15"/><rect x="400" y="212" width="290" height="60" rx="18" fill="%23191522" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="430" y="234" width="190" height="16" rx="8" fill="%23ffffff" opacity="0.12"/><rect x="400" y="304" width="290" height="60" rx="18" fill="%23191522" stroke="%23ffffff" stroke-opacity="0.12"/><rect x="430" y="326" width="170" height="16" rx="8" fill="%23ffffff" opacity="0.12"/></svg>');
+    }
+
+    .menu-body { padding: 22px; }
+
+    .list {
+      margin: 14px 0 0;
+      padding: 0 0 0 18px;
+    }
+
+    .list li { margin-bottom: 10px; }
+
+    .package {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -10% auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(141,77,255,0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .package-note {
+      color: #f7dbc4;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .package .btn,
+    .contact-card .btn {
+      margin-top: 14px;
+    }
+
+    .faq-item h3 { margin-bottom: 8px; }
+
+    .contact-card {
+      height: 100%;
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.95rem;
+      color: #f7dbc4;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      padding: 14px 16px;
+      font: inherit;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(255,179,107,0.8);
+      box-shadow: 0 0 0 4px rgba(255,138,61,0.12);
+      transform: translateY(-1px);
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-list div {
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .footer {
+      padding: 28px 0 46px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise .7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .08s; }
+    .delay-2 { animation-delay: .16s; }
+    .delay-3 { animation-delay: .24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .packages,
+      .faq-grid,
+      .contact-grid,
+      .about-grid,
+      .grid-3,
+      .menu-grid,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+
+      .about-visual {
+        min-height: 320px;
+        order: -1;
+      }
+
+      .nav-wrap {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 70px 0; }
+      .hero h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn, .btn-secondary, .nav-cta { width: 100%; }
+      .nav { width: 100%; }
+      .nav a { font-size: 0.93rem; }
+      .floating-badge {
+        position: static;
+        margin-top: 16px;
+        max-width: 100%;
+      }
+      .package,
+      .card,
+      .faq-item,
+      .contact-card,
+      .story-card,
+      .menu-body { padding: 20px; }
+      .container { width: min(calc(100% - 24px), var(--max)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="Интерколор Медиа — на главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Интерколор Медиа</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">О компании</a>
+        <a href="#directions">Направления</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="#contacts">Получить консультацию</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill reveal">ООО «Интерколор Медиа» · Омск · удалённо по России</div>
+          <h1 class="reveal delay-1">Превращаем трафик в <span class="gradient-text">заявки</span> для малого бизнеса</h1>
+          <p class="reveal delay-2">Создаём лендинги, рекламные креативы и понятную систему привлечения клиентов через интернет. Работаем официально по договору и ведём проекты удалённо.</p>
+          <div class="hero-actions reveal delay-3">
+            <a href="#contacts" class="btn">Оставить заявку</a>
+            <a href="#packages" class="btn-secondary">Посмотреть пакеты</a>
+          </div>
+          <div class="hero-meta reveal delay-3">
+            <div class="meta-item">Лендинг + реклама + заявки</div>
+            <div class="meta-item">Подходит для малого бизнеса</div>
+            <div class="meta-item">Быстрый запуск проекта</div>
+          </div>
+        </div>
+        <div class="hero-visual reveal delay-2">
+          <div class="hero-card">
+            <div class="hero-graphic" role="img" aria-label="Иллюстрация цифрового лендинга и рекламной воронки"></div>
+            <div class="floating-badge">
+              <strong>Компактная digital-модель</strong>
+              <span>Лендинг, рекламные креативы, заявки, видео и визуальная подача в одном рабочем контуре.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="pill">О компании</div>
+          <h2 class="section-title">История Intercolor Media</h2>
+          <p>ООО «Интерколор Медиа» выросло на стыке нескольких практических направлений: IT, мини-типография, фото и видео производство, монтаж, рекламная подача и работа с цифровыми инструментами. Эта база позволила нам смотреть на продвижение шире, чем просто на настройку рекламы.</p>
+          <p>Мы делаем не «красивый сайт ради сайта», а собираем рабочую связку, где всё помогает бизнесу получать обращения: смысловое предложение, визуальная подача, посадочная страница, реклама и удобный приём заявок.</p>
+          <p>Сегодня наш основной фокус — помощь малому бизнесу: быстро, понятно и без лишней сложности запустить интернет‑канал привлечения клиентов через лендинг, рекламные креативы и сопровождение заявок.</p>
+        </div>
+        <div class="about-visual" role="img" aria-label="Иллюстрация истории компании: цифровые проекты, креативы и медиа-производство"></div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container">
+        <div class="pill">Наш подход</div>
+        <h2 class="section-title">Почему наш формат работает</h2>
+        <p class="section-lead">Мы соединяем техническую дисциплину и медиаподачу. Благодаря этому клиент получает не набор случайных услуг, а понятную систему выхода на новые обращения.</p>
+        <div class="story-grid">
+          <article class="story-card">
+            <div class="story-number">01</div>
+            <h3>Понимаем смысл оффера</h3>
+            <p>Мы начинаем не с дизайна, а с предложения: что именно вы продаёте, кому, почему это должно заинтересовать и как быстро донести ценность до клиента.</p>
+          </article>
+          <article class="story-card">
+            <div class="story-number">02</div>
+            <h3>Умеем упаковать визуально</h3>
+            <p>Опыт в мини-типографии, фото, видео и монтаже помогает нам делать креативы, которые выглядят убедительно и поддерживают продажу, а не просто «заполняют блоки».</p>
+          </article>
+          <article class="story-card">
+            <div class="story-number">03</div>
+            <h3>Фокусируемся на заявках</h3>
+            <p>Наша цель — не абстрактное присутствие в интернете, а рабочая точка входа для новых клиентов: лендинг, реклама, формы, мессенджеры и понятный контакт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="pill">Предварительный просмотр направлений</div>
+        <h2 class="section-title">Основные направления работы</h2>
+        <p class="section-lead">Ниже — ключевые услуги, вокруг которых мы строим систему привлечения клиентов. Эти направления можно запускать отдельно или объединять в одну воронку.</p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-media menu-media--landing" role="img" aria-label="Иллюстрация продающего лендинга"></div>
+            <div class="menu-body">
+              <div class="menu-tag">Направление 1</div>
+              <h3>Лендинг под услугу или оффер</h3>
+              <p>Создаём одностраничный сайт с понятной структурой, сильным заголовком, формой заявки, контактами и правильными акцентами под конкретную услугу.</p>
+              <ul class="list">
+                <li>Структура под продажу</li>
+                <li>Тексты и призывы к действию</li>
+                <li>Формы заявки и мессенджеры</li>
+              </ul>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-media menu-media--ads" role="img" aria-label="Иллюстрация интернет-рекламы и заявок"></div>
+            <div class="menu-body">
+              <div class="menu-tag">Направление 2</div>
+              <h3>Реклама и лидогенерация</h3>
+              <p>Помогаем запустить трафик и настроить поток обращений через понятный рекламный оффер, креативы и удобную систему первого контакта.</p>
+              <ul class="list">
+                <li>Подготовка рекламных материалов</li>
+                <li>Запуск и оптимизация кампаний</li>
+                <li>Контроль заявок и качества трафика</li>
+              </ul>
+            </div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-media menu-media--creative" role="img" aria-label="Иллюстрация видеокреативов, дизайна и монтажа"></div>
+            <div class="menu-body">
+              <div class="menu-tag">Направление 3</div>
+              <h3>Видео, креативы и медиа-упаковка</h3>
+              <p>Усиливаем проект визуально: рекламные баннеры, короткие видео, монтаж, озвучка, графика и материалы для продвижения в digital‑среде.</p>
+              <ul class="list">
+                <li>Видео-креативы и монтаж</li>
+                <li>Баннеры и рекламные макеты</li>
+                <li>Озвучка и подача материала</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="pill">Что получает клиент</div>
+        <h2 class="section-title">Не набор услуг, а рабочую связку</h2>
+        <p class="section-lead">Мы собираем систему, в которой каждый элемент работает на результат: от первого впечатления до получения обращения.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">✦</div>
+            <h3>Понятное предложение</h3>
+            <p>Формулируем оффер так, чтобы клиент быстро понял суть вашей услуги и увидел выгоду в обращении именно к вам.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>Быстрый запуск</h3>
+            <p>Подходим к проекту компактно и без лишней сложности: можно стартовать без громоздкой структуры и длинной подготовки.</p>
+          </article>
+          <article class="card">
+            <div class="icon">◉</div>
+            <h3>Удобный приём заявок</h3>
+            <p>Подключаем формы, мессенджеры, телефонию и базовую аналитику, чтобы обращения не терялись и были понятны в обработке.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="pill">Пакеты услуг</div>
+        <h2 class="section-title">Два понятных формата работы</h2>
+        <p class="section-lead">Можно начать с разового запуска, а затем перейти на регулярное сопровождение. Оба пакета рассчитаны на малый бизнес и понятную воронку заявок.</p>
+        <div class="packages">
+          <article class="package">
+            <h3>Пакет «Старт»</h3>
+            <div class="price">59 900 ₽</div>
+            <div class="package-note">Разовый запуск · рекламный бюджет оплачивается отдельно</div>
+            <ul class="list">
+              <li>Короткий бриф и созвон</li>
+              <li>Анализ одного направления или услуги</li>
+              <li>Одностраничный лендинг</li>
+              <li>Подключение форм заявки и контактов</li>
+              <li>До 5 рекламных креативов</li>
+              <li>Настройка 1 рекламного канала</li>
+              <li>Базовая аналитика и технический запуск</li>
+            </ul>
+            <a href="#contacts" class="btn">Запросить запуск</a>
+          </article>
+          <article class="package">
+            <h3>Пакет «Заявки на абонентке»</h3>
+            <div class="price">39 900 ₽ / мес</div>
+            <div class="package-note">Минимальный период работы — 2 месяца · рекламный бюджет отдельно</div>
+            <ul class="list">
+              <li>Ведение и оптимизация рекламы</li>
+              <li>Контроль качества заявок</li>
+              <li>Обновление офферов и креативов</li>
+              <li>Корректировка лендинга по необходимости</li>
+              <li>Простая ежемесячная отчётность</li>
+              <li>Поддержка в рабочем чате</li>
+              <li>Рекомендации по улучшению конверсии</li>
+            </ul>
+            <a href="#contacts" class="btn">Получить предложение</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="pill">Как мы работаем</div>
+        <h2 class="section-title">Пять шагов до запуска</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">1</div>
+            <h3>Созвон и бриф</h3>
+            <p>Обсуждаем нишу, географию, продукт, задачу и текущую ситуацию с рекламой или сайтом.</p>
+          </article>
+          <article class="card">
+            <div class="icon">2</div>
+            <h3>Анализ предложения</h3>
+            <p>Определяем сильный оффер, на чём делать акцент и какую структуру лендинга использовать.</p>
+          </article>
+          <article class="card">
+            <div class="icon">3</div>
+            <h3>Подготовка материалов</h3>
+            <p>Собираем страницу, тексты, визуальные блоки, баннеры, креативы и точки контакта с клиентом.</p>
+          </article>
+          <article class="card">
+            <div class="icon">4</div>
+            <h3>Запуск трафика</h3>
+            <p>Подключаем рекламу и проверяем, чтобы заявки поступали в понятный рабочий канал.</p>
+          </article>
+          <article class="card">
+            <div class="icon">5</div>
+            <h3>Оптимизация</h3>
+            <p>Смотрим на обращения, уточняем оффер, усиливаем связку и продолжаем работу на абонентской основе.</p>
+          </article>
+          <article class="card">
+            <div class="icon">✓</div>
+            <h3>Удалённое сопровождение</h3>
+            <p>Всю работу можно вести онлайн: созвоны, согласование, документы, запуск и дальнейшая поддержка.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="pill">Частые вопросы</div>
+        <h2 class="section-title">Отвечаем коротко и по делу</h2>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>Вы работаете только в Омске?</h3>
+            <p>Нет. ООО «Интерколор Медиа» зарегистрировано в Омске, но проекты мы ведём удалённо по всей России.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Нужна ли личная встреча?</h3>
+            <p>Нет. Созвоны, документы, согласование и рабочее взаимодействие можно вести полностью онлайн.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Вы делаете только сайт?</h3>
+            <p>Нет. Наш основной формат — связка лендинг + реклама + заявки, а при необходимости и усиление видео-креативами.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Кому подходит такой формат?</h3>
+            <p>Лучше всего малому бизнесу и услугам, где нужен понятный входящий поток клиентов без сложной инфраструктуры.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contact-grid">
+        <article class="contact-card">
+          <div class="pill">Обсудим ваш проект</div>
+          <h2 class="section-title">Оставьте заявку</h2>
+          <p>Напишите, чем вы занимаетесь, в каком городе работаете и какая у вас задача: запуск с нуля, слабый поток обращений или желание усилить текущую рекламу.</p>
+          <form>
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" type="text" placeholder="Например, Алексей" />
+            </div>
+            <div class="field">
+              <label for="phone">Телефон или мессенджер</label>
+              <input id="phone" type="text" placeholder="+7 (___) ___-__-__" />
+            </div>
+            <div class="field">
+              <label for="business">Сфера бизнеса</label>
+              <input id="business" type="text" placeholder="Например, ремонт квартир" />
+            </div>
+            <div class="field">
+              <label for="message">Кратко опишите задачу</label>
+              <textarea id="message" placeholder="Что вы хотите запустить или улучшить?"></textarea>
+            </div>
+            <button class="btn" type="submit">Отправить заявку</button>
+          </form>
+        </article>
+        <article class="contact-card">
+          <div class="pill">Контакты</div>
+          <h2 class="section-title">ООО «Интерколор Медиа»</h2>
+          <p>Лендинги, рекламные креативы и лидогенерация для малого бизнеса. Работаем официально по договору и ведём проекты удалённо.</p>
+          <div class="contact-list">
+            <div><strong>Город:</strong><br>Омск / удалённо по России</div>
+            <div><strong>Телефон:</strong><br>[вставьте номер]</div>
+            <div><strong>WhatsApp / Telegram:</strong><br>[вставьте контакт]</div>
+            <div><strong>Email:</strong><br>[вставьте email]</div>
+            <div><strong>Сайт:</strong><br>[вставьте домен]</div>
+          </div>
+          <a href="mailto:[вставьте email]" class="btn-secondary" style="margin-top:18px;">Написать на email</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div>
+        ООО «Интерколор Медиа» · Лендинги, креативы и лидогенерация для малого бизнеса
+      </div>
+      <div class="footer-nav">
+        <a href="#about">О компании</a>
+        <a href="#directions">Направления</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
